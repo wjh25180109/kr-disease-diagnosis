@@ -30,7 +30,7 @@
 │   └── app.js                 # 浏览器里重算 CPT、后验、决策树路径
 ├── results/                   # 运行产物：HTML 报告、JSON、配图
 ├── tests/test_lab.py          # 18 个单元测试
-├── 课程报告_知识表达与推理疾病诊断系统.docx
+├── course-report.docx         # 实验报告（23 页，含截图、评估表与跨疾病扩展）
 └── README.md
 ```
 
