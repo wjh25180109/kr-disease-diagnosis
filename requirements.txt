@@ -1,0 +1,4 @@
+# 本项目只用 Python 标准库（json / math / argparse / unittest / pathlib），
+# 不需要安装任何第三方包。写这个文件只是为了让 "pip install -r requirements.txt"
+# 在评审环境里不报错。
+# Python >= 3.8

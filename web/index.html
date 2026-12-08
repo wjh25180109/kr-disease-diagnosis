@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>疾病诊断系统 · 贝叶斯网络与决策树</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>疾病诊断系统 · 贝叶斯网络 × 决策树</h1>
+  <p>勾选症状与风险因素，右侧同步给出贝叶斯后验分布与决策树判定路径。全部计算在浏览器本地完成，不需要后端。</p>
+  <div class="tabs" id="tabs"></div>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>病例与证据 <span class="hint">点击三段按钮切换 是 / 否 / 不知道</span></h2>
+      <div class="toolbar">
+        <button class="ghost" id="btn-random">随机载入测试病例</button>
+        <span class="hint" style="font-size:12.5px;color:#5d6b80">行号</span>
+        <input type="number" id="case-index" min="0" value="0">
+        <button class="ghost" id="btn-load">载入</button>
+        <button class="solid" id="btn-clear">清空证据</button>
+      </div>
+      <div class="toolbar selects">
+        <label>年龄段
+          <select id="sel-age">
+            <option value="">不知道</option>
+            <option>未成年</option>
+            <option>18–39</option>
+            <option>40–64</option>
+            <option>65+</option>
+          </select>
+        </label>
+        <label>性别
+          <select id="sel-sex">
+            <option value="">不知道</option>
+            <option>男</option>
+            <option>女</option>
+          </select>
+        </label>
+        <span id="gold" class="chip"></span>
+      </div>
+      <div id="evidence"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>诊断结果 <span class="hint" id="cohort-hint"></span></h2>
+      <div class="result">
+        <div class="pill bayes">
+          <span class="label">贝叶斯网络 · 后验最高</span>
+          <b id="bayes-label">—</b>
+          <span class="sub" id="bayes-sub">等待证据</span>
+        </div>
+        <div class="pill tree">
+          <span class="label">决策树 · 叶节点类别</span>
+          <b id="tree-label">—</b>
+          <span class="sub" id="tree-sub">等待证据</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>贝叶斯后验分布</h2>
+      <div id="bars"></div>
+      <div class="chips" id="contrib"></div>
+      <p class="hint">芯片是该病例中似然权重最高的四条证据：bit = log₂[P(症状|第一名疾病) / P(症状)]，
+      正数表示这个症状在该病里比平均更常见。鼠标悬停可看两者的具体概率。</p>
+    </div>
+
+    <div class="card">
+      <h2>决策树判定路径</h2>
+      <ol class="path" id="path"></ol>
+      <details>
+        <summary>展开模型学到的 IF–THEN 规则</summary>
+        <ul class="rules" id="rules"></ul>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>模型在留出集上的表现</h2>
+      <div class="acc" id="acc"></div>
+      <details>
+        <summary>展开贝叶斯混淆矩阵</summary>
+        <div id="matrix"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>仅用于课程教学，不构成医疗建议。数据来源 DDXPlus（Tchango et al., NeurIPS 2022 D&amp;B）。</footer>
+
+<script src="../data/ddxplus.js"></script>
+<script src="../data/ddxplus_extra.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

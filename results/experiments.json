@@ -1,0 +1,460 @@
+{
+  "validation": {
+    "bayes": 0.9775
+  },
+  "test": {
+    "bayes": 0.978
+  },
+  "grid": [
+    {
+      "depth": 2,
+      "min_leaf": 1,
+      "valid": 0.62375,
+      "size": {
+        "nodes": 7,
+        "leaves": 4,
+        "depth": 2
+      }
+    },
+    {
+      "depth": 2,
+      "min_leaf": 4,
+      "valid": 0.62375,
+      "size": {
+        "nodes": 7,
+        "leaves": 4,
+        "depth": 2
+      }
+    },
+    {
+      "depth": 2,
+      "min_leaf": 8,
+      "valid": 0.62375,
+      "size": {
+        "nodes": 7,
+        "leaves": 4,
+        "depth": 2
+      }
+    },
+    {
+      "depth": 2,
+      "min_leaf": 16,
+      "valid": 0.62375,
+      "size": {
+        "nodes": 7,
+        "leaves": 4,
+        "depth": 2
+      }
+    },
+    {
+      "depth": 2,
+      "min_leaf": 30,
+      "valid": 0.62375,
+      "size": {
+        "nodes": 7,
+        "leaves": 4,
+        "depth": 2
+      }
+    },
+    {
+      "depth": 3,
+      "min_leaf": 1,
+      "valid": 0.8075,
+      "size": {
+        "nodes": 11,
+        "leaves": 6,
+        "depth": 3
+      }
+    },
+    {
+      "depth": 3,
+      "min_leaf": 4,
+      "valid": 0.8075,
+      "size": {
+        "nodes": 11,
+        "leaves": 6,
+        "depth": 3
+      }
+    },
+    {
+      "depth": 3,
+      "min_leaf": 8,
+      "valid": 0.8075,
+      "size": {
+        "nodes": 11,
+        "leaves": 6,
+        "depth": 3
+      }
+    },
+    {
+      "depth": 3,
+      "min_leaf": 16,
+      "valid": 0.8075,
+      "size": {
+        "nodes": 11,
+        "leaves": 6,
+        "depth": 3
+      }
+    },
+    {
+      "depth": 3,
+      "min_leaf": 30,
+      "valid": 0.8075,
+      "size": {
+        "nodes": 11,
+        "leaves": 6,
+        "depth": 3
+      }
+    },
+    {
+      "depth": 4,
+      "min_leaf": 1,
+      "valid": 0.885,
+      "size": {
+        "nodes": 17,
+        "leaves": 9,
+        "depth": 4
+      }
+    },
+    {
+      "depth": 4,
+      "min_leaf": 4,
+      "valid": 0.885,
+      "size": {
+        "nodes": 17,
+        "leaves": 9,
+        "depth": 4
+      }
+    },
+    {
+      "depth": 4,
+      "min_leaf": 8,
+      "valid": 0.885,
+      "size": {
+        "nodes": 17,
+        "leaves": 9,
+        "depth": 4
+      }
+    },
+    {
+      "depth": 4,
+      "min_leaf": 16,
+      "valid": 0.885,
+      "size": {
+        "nodes": 17,
+        "leaves": 9,
+        "depth": 4
+      }
+    },
+    {
+      "depth": 4,
+      "min_leaf": 30,
+      "valid": 0.87625,
+      "size": {
+        "nodes": 17,
+        "leaves": 9,
+        "depth": 4
+      }
+    },
+    {
+      "depth": 5,
+      "min_leaf": 1,
+      "valid": 0.89875,
+      "size": {
+        "nodes": 25,
+        "leaves": 13,
+        "depth": 5
+      }
+    },
+    {
+      "depth": 5,
+      "min_leaf": 4,
+      "valid": 0.89875,
+      "size": {
+        "nodes": 25,
+        "leaves": 13,
+        "depth": 5
+      }
+    },
+    {
+      "depth": 5,
+      "min_leaf": 8,
+      "valid": 0.89875,
+      "size": {
+        "nodes": 25,
+        "leaves": 13,
+        "depth": 5
+      }
+    },
+    {
+      "depth": 5,
+      "min_leaf": 16,
+      "valid": 0.89875,
+      "size": {
+        "nodes": 25,
+        "leaves": 13,
+        "depth": 5
+      }
+    },
+    {
+      "depth": 5,
+      "min_leaf": 30,
+      "valid": 0.89,
+      "size": {
+        "nodes": 25,
+        "leaves": 13,
+        "depth": 5
+      }
+    },
+    {
+      "depth": 6,
+      "min_leaf": 1,
+      "valid": 0.9375,
+      "size": {
+        "nodes": 35,
+        "leaves": 18,
+        "depth": 6
+      }
+    },
+    {
+      "depth": 6,
+      "min_leaf": 4,
+      "valid": 0.9375,
+      "size": {
+        "nodes": 35,
+        "leaves": 18,
+        "depth": 6
+      }
+    },
+    {
+      "depth": 6,
+      "min_leaf": 8,
+      "valid": 0.9375,
+      "size": {
+        "nodes": 35,
+        "leaves": 18,
+        "depth": 6
+      }
+    },
+    {
+      "depth": 6,
+      "min_leaf": 16,
+      "valid": 0.9375,
+      "size": {
+        "nodes": 35,
+        "leaves": 18,
+        "depth": 6
+      }
+    },
+    {
+      "depth": 6,
+      "min_leaf": 30,
+      "valid": 0.92625,
+      "size": {
+        "nodes": 35,
+        "leaves": 18,
+        "depth": 6
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 1,
+      "valid": 0.96625,
+      "size": {
+        "nodes": 266,
+        "leaves": 142,
+        "depth": 18
+      },
+      "test": 0.965,
+      "test_size": {
+        "nodes": 334,
+        "leaves": 180,
+        "depth": 18
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 4,
+      "valid": 0.9675,
+      "size": {
+        "nodes": 163,
+        "leaves": 86,
+        "depth": 14
+      },
+      "test": 0.972,
+      "test_size": {
+        "nodes": 193,
+        "leaves": 102,
+        "depth": 14
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 8,
+      "valid": 0.9575,
+      "size": {
+        "nodes": 123,
+        "leaves": 64,
+        "depth": 13
+      },
+      "test": 0.962,
+      "test_size": {
+        "nodes": 147,
+        "leaves": 76,
+        "depth": 14
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 16,
+      "valid": 0.9525,
+      "size": {
+        "nodes": 99,
+        "leaves": 51,
+        "depth": 11
+      },
+      "test": 0.956,
+      "test_size": {
+        "nodes": 107,
+        "leaves": 55,
+        "depth": 12
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 30,
+      "valid": 0.93875,
+      "size": {
+        "nodes": 75,
+        "leaves": 39,
+        "depth": 10
+      },
+      "test": 0.938,
+      "test_size": {
+        "nodes": 81,
+        "leaves": 42,
+        "depth": 10
+      }
+    }
+  ],
+  "best": [
+    {
+      "depth": null,
+      "min_leaf": 4,
+      "valid": 0.9675,
+      "size": {
+        "nodes": 163,
+        "leaves": 86,
+        "depth": 14
+      },
+      "test": 0.972,
+      "test_size": {
+        "nodes": 193,
+        "leaves": 102,
+        "depth": 14
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 1,
+      "valid": 0.96625,
+      "size": {
+        "nodes": 266,
+        "leaves": 142,
+        "depth": 18
+      },
+      "test": 0.965,
+      "test_size": {
+        "nodes": 334,
+        "leaves": 180,
+        "depth": 18
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 8,
+      "valid": 0.9575,
+      "size": {
+        "nodes": 123,
+        "leaves": 64,
+        "depth": 13
+      },
+      "test": 0.962,
+      "test_size": {
+        "nodes": 147,
+        "leaves": 76,
+        "depth": 14
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 16,
+      "valid": 0.9525,
+      "size": {
+        "nodes": 99,
+        "leaves": 51,
+        "depth": 11
+      },
+      "test": 0.956,
+      "test_size": {
+        "nodes": 107,
+        "leaves": 55,
+        "depth": 12
+      }
+    },
+    {
+      "depth": null,
+      "min_leaf": 30,
+      "valid": 0.93875,
+      "size": {
+        "nodes": 75,
+        "leaves": 39,
+        "depth": 10
+      },
+      "test": 0.938,
+      "test_size": {
+        "nodes": 81,
+        "leaves": 42,
+        "depth": 10
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "criterion": "id3",
+      "accuracy": 0.858,
+      "macro_f1": 0.8574891334194497,
+      "size": {
+        "nodes": 17,
+        "leaves": 9,
+        "depth": 4
+      },
+      "root": "COPD 史",
+      "root_score": 0.5770012989308757
+    },
+    {
+      "criterion": "c45",
+      "accuracy": 0.688,
+      "macro_f1": 0.6391259893265852,
+      "size": {
+        "nodes": 11,
+        "leaves": 6,
+        "depth": 4
+      },
+      "root": "乏力",
+      "root_score": 0.7517966731150277
+    },
+    {
+      "criterion": "cart",
+      "accuracy": 0.85,
+      "macro_f1": 0.8497273058878865,
+      "size": {
+        "nodes": 15,
+        "leaves": 8,
+        "depth": 4
+      },
+      "root": "乏力",
+      "root_score": 0.1464655427388346
+    }
+  ]
+}

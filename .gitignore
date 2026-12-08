@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# 截图中间文件（整页原图很大，只保留裁好的配图）
+results/figures/_raw_*.png
+results/figures/_tmp_*.png
+results/figures/_thumb_*.png
+results/figures/_crop.png
+results/figures/probe*.png
+results/figures/p_*.png

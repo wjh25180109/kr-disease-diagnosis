@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识表达与推理 · 疾病诊断报告</title>
+<style>
+:root{--ink:#16202e;--muted:#5d6b80;--line:#dde3ee;--bg:#f4f6fb;--card:#ffffff;
+--accent:#2f5bd7;--accent2:#0e9f8a;--warn:#b4451f;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:34px 20px 64px}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.2px}
+h2{font-size:18px;margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--muted);margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;
+box-shadow:0 1px 2px rgba(22,32,46,.04)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 4px}
+.tag{background:#eef2fd;color:#27408f;border-radius:999px;padding:3px 12px;font-size:13px}
+.tag.ok{background:#e8f7f3;color:#0b6b5c}
+.tag.warn{background:#fdeee8;color:#9a3a17}
+.tag.mute{background:#eef0f4;color:#5d6b80}
+.note{color:var(--muted);font-size:13px}
+.bar{display:grid;grid-template-columns:130px 1fr 62px;align-items:center;gap:10px;margin:7px 0}
+.bar .track{background:#eef1f8;border-radius:7px;height:22px;overflow:hidden}
+.bar .fill{height:100%;border-radius:7px;background:linear-gradient(90deg,#4a74e0,#2f5bd7)}
+.bar.top .fill{background:linear-gradient(90deg,#12b39b,#0b8e7c)}
+.bar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar .name{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:#f7f9fe;font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.matrix td{text-align:center;font-variant-numeric:tabular-nums}
+ol.path{margin:6px 0 0;padding-left:22px}
+ol.path li{margin:3px 0}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--accent);font-size:13.5px}
+pre{background:#0f1724;color:#dbe4f3;border-radius:10px;padding:14px;overflow:auto;max-height:22rem;font-size:12.5px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.metric{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.metric b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.fallback{color:var(--warn)}
+footer{color:var(--muted);font-size:12.5px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<div class="wrap">
+<h1>知识表达与推理 · 疾病诊断报告</h1>
+<p class="sub">仅用于教学，不构成医疗建议或临床决策依据。</p>
+<section class="card">
+  <h2>病例输入</h2>
+  <div class="meta">
+    <span class="tag">病例 test-156</span>
+    <span class="tag ok">真实标签 上呼吸道感染</span>
+    <span class="tag">观测到 17 项证据</span>
+    <span class="tag">树 4 层 / 叶 ≥ 8 / id3</span>
+  </div>
+  <p class="note">证据 · 鼻塞/流涕 = 是、咽痛 = 是、咳嗽 = 否、咳痰 = 是、呼吸困难 = 否、寒战 = 否、多汗 = 是、肌肉酸痛 = 是、食欲下降 = 否、乏力 = 否、夜间加重 = 否、喘鸣 = 否、吸烟 = 否、二手烟 = 是、接触史 = 是、年龄段 = 18–39、性别 = 男</p>
+</section>
+<section class="card">
+  <h2>贝叶斯网络后验分布</h2>
+  <div class="bar top"><span class="name">上呼吸道感染</span><span class="track"><span class="fill" style="width:100.00%"></span></span><span class="val">>99.99%</span></div><div class="bar"><span class="name">流感</span><span class="track"><span class="fill" style="width:0.60%"></span></span><span class="val"><0.01%</span></div><div class="bar"><span class="name">支气管炎</span><span class="track"><span class="fill" style="width:0.60%"></span></span><span class="val"><0.01%</span></div><div class="bar"><span class="name">肺炎</span><span class="track"><span class="fill" style="width:0.60%"></span></span><span class="val"><0.01%</span></div><div class="bar"><span class="name">过敏性鼻窦炎</span><span class="track"><span class="fill" style="width:0.60%"></span></span><span class="val"><0.01%</span></div>
+  <p class="note">归一化分母 Z = P(证据) = 0.00107317；后验由变量消元精确计算。
+  观测到的证据越多，后验越集中于单一类别——这是条件独立假设带来的过度自信，
+  应把结果当成排序而不是精确概率。</p>
+  <h3>证据逐条贡献（知识推导）</h3>
+  <p class="note">后验概率很快饱和到 100%，单看概率看不出哪条证据真正起了作用。这里改用
+  「第一名领先第二名多少」的对数间隔：第 i 行的 Δ 间隔是加入这条证据后间隔被拉开（正）
+  还是收窄（负）了多少比特，累计列是当时的总间隔。间隔越硬，模型越“敢”下这个结论。</p>
+  <table><thead><tr><th>证据</th><th class='num'>P(v | 类别)</th><th class='num'>边际 P(v)</th><th class='num'>Δ 间隔</th><th class='num'>累计间隔</th><th>方向</th></tr></thead><tbody><tr><td>接触史 = 是</td><td class='num'>0.6471</td><td class='num'>0.1304</td><td class='num'>+9.02</td><td class='num'>9.02</td><td><span class='tag ok'>支持</span></td></tr><tr><td>二手烟 = 是</td><td class='num'>0.6446</td><td class='num'>0.1299</td><td class='num'>+9.01</td><td class='num'>18.03</td><td><span class='tag ok'>支持</span></td></tr><tr><td>多汗 = 是</td><td class='num'>0.6359</td><td class='num'>0.2641</td><td class='num'>-0.10</td><td class='num'>17.94</td><td><span class='tag warn'>反对</span></td></tr><tr><td>咽痛 = 是</td><td class='num'>0.7731</td><td class='num'>0.3569</td><td class='num'>+0.54</td><td class='num'>18.48</td><td><span class='tag ok'>支持</span></td></tr><tr><td>肌肉酸痛 = 是</td><td class='num'>0.5948</td><td class='num'>0.4082</td><td class='num'>-0.24</td><td class='num'>18.23</td><td><span class='tag warn'>反对</span></td></tr><tr><td>咳嗽 = 否</td><td class='num'>0.3292</td><td class='num'>0.2299</td><td class='num'>+0.88</td><td class='num'>19.12</td><td><span class='tag ok'>支持</span></td></tr><tr><td>寒战 = 否</td><td class='num'>0.9988</td><td class='num'>0.7329</td><td class='num'>+1.52</td><td class='num'>20.64</td><td><span class='tag ok'>支持</span></td></tr><tr><td>呼吸困难 = 否</td><td class='num'>0.9988</td><td class='num'>0.7459</td><td class='num'>+0.00</td><td class='num'>20.64</td><td><span class='tag mute'>无关</span></td></tr><tr><td>食欲下降 = 否</td><td class='num'>0.9988</td><td class='num'>0.7464</td><td class='num'>+1.28</td><td class='num'>21.92</td><td><span class='tag ok'>支持</span></td></tr><tr><td>夜间加重 = 否</td><td class='num'>0.9988</td><td class='num'>0.7661</td><td class='num'>+0.00</td><td class='num'>21.92</td><td><span class='tag mute'>无关</span></td></tr><tr><td>鼻塞/流涕 = 是</td><td class='num'>0.8130</td><td class='num'>0.6476</td><td class='num'>+0.28</td><td class='num'>22.20</td><td><span class='tag ok'>支持</span></td></tr><tr><td>乏力 = 否</td><td class='num'>0.9988</td><td class='num'>0.8444</td><td class='num'>+2.14</td><td class='num'>24.34</td><td><span class='tag ok'>支持</span></td></tr><tr><td>喘鸣 = 否</td><td class='num'>0.9988</td><td class='num'>0.8833</td><td class='num'>+0.00</td><td class='num'>24.34</td><td><span class='tag mute'>无关</span></td></tr><tr><td>吸烟 = 否</td><td class='num'>0.4327</td><td class='num'>0.4823</td><td class='num'>+0.96</td><td class='num'>25.30</td><td><span class='tag ok'>支持</span></td></tr><tr><td>咳痰 = 是</td><td class='num'>0.3828</td><td class='num'>0.4030</td><td class='num'>+8.26</td><td class='num'>33.56</td><td><span class='tag ok'>支持</span></td></tr></tbody></table>
+  <details><summary>展开变量消元的每一步（输入范围、相乘行数、求和结果）</summary><pre>[
+ {
+  &quot;variable&quot;: &quot;E_123&quot;,
+  &quot;input_scopes&quot;: [
+   [
+    &quot;Disease&quot;,
+    &quot;E_123&quot;
+   ]
+  ],
+  &quot;product_rows&quot;: 10,
+  &quot;result_scope&quot;: [
+   &quot;Disease&quot;
+  ],
+  &quot;result&quot;: [
+   {
+    &quot;values&quot;: [
+     &quot;urti&quot;
+    ],
+    &quot;weight&quot;: 1.0
+   },
+   {
+    &quot;values&quot;: [
+     &quot;bron&quot;
+    ],
+    &quot;weight&quot;: 1.0
+   },
+   {
+    &quot;values&quot;: [
+     &quot;pneu&quot;
+    ],
+    &quot;weight&quot;: 1.0
+   },
+   {
+    &quot;values&quot;: [
+     &quot;flu&quot;
+    ],
+    &quot;weight&quot;: 1.0
+   },
+   {
+    &quot;values&quot;: [
+     &quot;sinu&quot;
+    ],
+    &quot;weight&quot;: 1.0
+   }
+  ]
+ }
+]</pre></details>
+</section>
+<section class="card">
+  <h2>决策树判定路径</h2>
+  <ol class="path"><li>COPD 史 = 不知道<span class='fallback'>（无对应分支，回退到当前节点多数类别）</span></li></ol>
+  <p>预测 · <b>支气管炎</b>；停在节点 4000 条样本，
+  类别分布 上呼吸道感染 800 条、流感 800 条、过敏性鼻窦炎 800 条、支气管炎 800 条、肺炎 800 条，叶内置信度 20.0%。</p>
+  <details><summary>展开全部 IF–THEN 规则</summary><ul><li>COPD 史 = 否 AND 乏力 = 否 AND 咽痛 = 是 AND 寒战 = 否 → <b>上呼吸道感染</b><span class='note'>（覆盖 729 条，叶内置信度 84.9%）</span></li><li>COPD 史 = 否 AND 乏力 = 否 AND 咽痛 = 是 AND 寒战 = 是 → <b>流感</b><span class='note'>（覆盖 79 条，叶内置信度 100.0%）</span></li><li>COPD 史 = 否 AND 乏力 = 否 AND 咽痛 = 否 AND 肌肉酸痛 = 否 → <b>过敏性鼻窦炎</b><span class='note'>（覆盖 1021 条，叶内置信度 78.4%）</span></li><li>COPD 史 = 否 AND 乏力 = 否 AND 咽痛 = 否 AND 肌肉酸痛 = 是 → <b>肺炎</b><span class='note'>（覆盖 326 条，叶内置信度 48.8%）</span></li><li>COPD 史 = 否 AND 乏力 = 是 → <b>流感</b><span class='note'>（覆盖 619 条，叶内置信度 100.0%）</span></li><li>COPD 史 = 是 AND 肌肉酸痛 = 否 AND 寒战 = 否 AND 食欲下降 = 否 → <b>支气管炎</b><span class='note'>（覆盖 651 条，叶内置信度 98.2%）</span></li><li>COPD 史 = 是 AND 肌肉酸痛 = 否 AND 寒战 = 否 AND 食欲下降 = 是 → <b>肺炎</b><span class='note'>（覆盖 31 条，叶内置信度 100.0%）</span></li><li>COPD 史 = 是 AND 肌肉酸痛 = 否 AND 寒战 = 是 → <b>肺炎</b><span class='note'>（覆盖 111 条，叶内置信度 100.0%）</span></li><li>COPD 史 = 是 AND 肌肉酸痛 = 是 → <b>肺炎</b><span class='note'>（覆盖 433 条，叶内置信度 100.0%）</span></li></ul></details>
+</section>
+<section class='card'><h2>留出集评估</h2><p class='note'>运行时加上 --evaluate，即可生成 1000 例测试集的准确率与混淆矩阵。</p></section>
+
+<footer>仅用于教学，不构成医疗建议或临床决策依据。 · 数据来源 DDXPlus（Tchango et al., NeurIPS 2022 D&amp;B）。</footer>
+</div></html>
